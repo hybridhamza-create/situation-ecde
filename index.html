@@ -57,7 +57,8 @@
     }
     .top-tools {
       display: flex;
-      justify-content: flex-end;
+      justify-content: space-between;
+      align-items: center;
       gap: 8px;
       margin-bottom: 12px;
     }
@@ -83,9 +84,6 @@
       font-weight: 700;
       color: #86efac;
       margin: 0 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
     .field { margin-bottom: 12px; }
     .field:last-child { margin-bottom: 0; }
@@ -109,17 +107,8 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.25);
     }
-    .date-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-    }
-    .date-row input[type="text"] {
-      flex: 1;
-      direction: ltr;
-      text-align: center;
-      font-weight: 700;
-    }
+    .date-row { display: flex; gap: 8px; align-items: center; }
+    .date-row input[type="text"] { flex: 1; direction: ltr; text-align: center; font-weight: 700; }
     .btn-today {
       padding: 11px 12px;
       border-radius: 10px;
@@ -134,7 +123,7 @@
     .unit-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       background: var(--input-bg);
       border: 1px solid #475569;
       border-radius: 10px;
@@ -151,11 +140,12 @@
       background: transparent;
       box-shadow: none;
       flex: 1;
+      min-width: 0;
       text-align: center;
       font-weight: 700;
     }
-    .unit-tag, .prefix-tag {
-      font-size: 13px;
+    .prefix-tag, .unit-tag {
+      font-size: 12px;
       color: #86efac;
       font-weight: 700;
       white-space: nowrap;
@@ -177,16 +167,8 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .toggle-btn.on.active {
-      background: var(--accent-dark);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .toggle-btn.off.active {
-      background: var(--danger-dark);
-      border-color: var(--danger);
-      color: #fff;
-    }
+    .toggle-btn.on.active { background: var(--accent-dark); border-color: var(--accent); color: #fff; }
+    .toggle-btn.off.active { background: var(--danger-dark); border-color: var(--danger); color: #fff; }
     .preview-box {
       background: var(--input-bg);
       border: 1px solid var(--border);
@@ -228,15 +210,7 @@
       z-index: 30;
     }
     .bottom-inner { width: 100%; max-width: 520px; display: flex; gap: 8px; }
-    .btn {
-      flex: 1;
-      padding: 13px 10px;
-      border: 0;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      cursor: pointer;
-    }
+    .btn { flex: 1; padding: 13px 10px; border: 0; border-radius: 12px; font-weight: 700; font-size: 15px; cursor: pointer; }
     .btn-wa { flex: 1.6; background: var(--accent); color: #052e16; }
     .btn-cp { background: #e2e8f0; color: #0f172a; }
     .toast {
@@ -268,8 +242,8 @@
     <div class="teams" id="teams">
       <button type="button" data-eq="A">Équipe A</button>
       <button type="button" data-eq="B">Équipe B</button>
-      <button type="button" data-eq="C" class="active">Équipe C</button>
-      <button type="button" data-eq="D">Équipe D</button>
+      <button type="button" data-eq="C">Équipe C</button>
+      <button type="button" data-eq="D" class="active">Équipe D</button>
     </div>
 
     <div class="top-tools">
@@ -303,7 +277,7 @@
             <button type="button" class="toggle-btn on active" data-val="on">🟢 En service</button>
             <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
           </div>
-          <input type="text" id="carriereNote" value="sur Prémix" placeholder="مثال: sur Prémix أو سبب التوقف" enterkeyhint="next" />
+          <input type="text" id="carriereNote" value="sur Prémix" enterkeyhint="next" />
         </div>
       </div>
 
@@ -315,7 +289,10 @@
             <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
             <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
           </div>
-          <input type="text" id="cru1Note" value="contre-poids bande d'alimentation déraillé de sa glissière" placeholder="Débit أو سبب التوقف" enterkeyhint="next" />
+          <div class="unit-wrap">
+            <input type="text" id="cru1Val" value="contre-poids bande d'alimentation déraillé de sa glissière" enterkeyhint="next" />
+            <span class="unit-tag" id="cru1Unit">t/h</span>
+          </div>
         </div>
         <div class="field">
           <label>Cru 2</label>
@@ -324,14 +301,14 @@
             <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap">
-            <input type="text" id="cru2Note" value="280" inputmode="decimal" placeholder="280 أو سبب التوقف" enterkeyhint="next" />
+            <input type="text" id="cru2Val" value="280" inputmode="decimal" enterkeyhint="next" />
             <span class="unit-tag" id="cru2Unit">t/h</span>
           </div>
         </div>
         <div class="field">
           <label>Niveau Silo Homo</label>
           <div class="unit-wrap">
-            <input type="text" id="homo" value="53" inputmode="numeric" placeholder="53" enterkeyhint="next" />
+            <input type="text" id="homoVal" value="53" inputmode="decimal" enterkeyhint="next" />
             <span class="unit-tag">%</span>
           </div>
         </div>
@@ -342,7 +319,7 @@
         <div class="field">
           <label>Débit</label>
           <div class="unit-wrap">
-            <input type="text" id="fourDebit" value="400" inputmode="numeric" placeholder="400" enterkeyhint="next" />
+            <input type="text" id="fourVal" value="400" inputmode="decimal" enterkeyhint="next" />
             <span class="unit-tag">t/h</span>
           </div>
         </div>
@@ -350,46 +327,37 @@
           <label>رقم السيلو (مثبت: Four vers Silo N°)</label>
           <div class="unit-wrap">
             <span class="prefix-tag">Four vers Silo N°</span>
-            <input type="text" id="fourSiloNum" value="03" inputmode="numeric" maxlength="4" placeholder="03" enterkeyhint="next" />
+            <input type="text" id="fourSilo" value="03" inputmode="numeric" enterkeyhint="next" />
           </div>
         </div>
+        <div class="field"><label>Silo Clinker N°01</label><div class="unit-wrap"><input type="text" id="kk01" value="80" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
+        <div class="field"><label>Silo Clinker N°02</label><div class="unit-wrap"><input type="text" id="kk02" value="22" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
+        <div class="field"><label>Silo Clinker N°03</label><div class="unit-wrap"><input type="text" id="kk03" value="23" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
         <div class="field">
-          <label>Silo Clinker N°01</label>
-          <div class="unit-wrap">
-            <input type="text" id="clk1" value="80" inputmode="numeric" placeholder="80" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
+          <label>Extraction Clinker</label>
+          <input type="text" id="extClinker" value="Extraction clinker en cours vers l'exportation" enterkeyhint="next" />
         </div>
-        <div class="field">
-          <label>Silo Clinker N°02</label>
-          <div class="unit-wrap">
-            <input type="text" id="clk2" value="22" inputmode="numeric" placeholder="22" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
-        </div>
-        <div class="field">
-          <label>Silo Clinker N°03</label>
-          <div class="unit-wrap">
-            <input type="text" id="clk3" value="23" inputmode="numeric" placeholder="23" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
-        </div>
-        <div class="field"><label>Extraction Clinker</label><input type="text" id="extClk" value="Extraction clinker en cours vers l'exportation" enterkeyhint="next" /></div>
       </div>
 
       <div class="section">
         <div class="section-title">⚙️ CIMENT</div>
+
         <div class="field">
           <label>Broyeur BK05</label>
           <div class="toggle-row" data-toggle="bk05Status">
-            <button type="button" class="toggle-btn on" data-val="on">🟢 En service</button>
-            <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
+            <button type="button" class="toggle-btn on active" data-val="on">🟢 En service</button>
+            <button type="button" class="toggle-btn off" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap">
-            <input type="text" id="bk05Note" value="" inputmode="decimal" placeholder="اختياري: رقم أو سبب التوقف" enterkeyhint="next" />
+            <input type="text" id="bk05Val" value="230" inputmode="decimal" enterkeyhint="next" />
             <span class="unit-tag" id="bk05Unit">t/h</span>
           </div>
+          <div class="unit-wrap" style="margin-top:6px;">
+            <span class="prefix-tag">vers silo n°</span>
+            <input type="text" id="bk05Silo" value="" inputmode="numeric" placeholder="رقم السيلو" enterkeyhint="next" />
+          </div>
         </div>
+
         <div class="field">
           <label>Broyeur BK06</label>
           <div class="toggle-row" data-toggle="bk06Status">
@@ -397,10 +365,15 @@
             <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap">
-            <input type="text" id="bk06Note" value="" inputmode="decimal" placeholder="اختياري: رقم أو سبب التوقف" enterkeyhint="next" />
+            <input type="text" id="bk06Val" value="" placeholder="اختياري: رقم أو سبب التوقف" enterkeyhint="next" />
             <span class="unit-tag" id="bk06Unit">t/h</span>
           </div>
+          <div class="unit-wrap" style="margin-top:6px;">
+            <span class="prefix-tag">vers silo n°</span>
+            <input type="text" id="bk06Silo" value="" inputmode="numeric" placeholder="رقم السيلو" enterkeyhint="next" />
+          </div>
         </div>
+
         <div class="field">
           <label>Broyeur BK07</label>
           <div class="toggle-row" data-toggle="bk07Status">
@@ -408,38 +381,19 @@
             <button type="button" class="toggle-btn off active" data-val="off">🔴 À l'arrêt</button>
           </div>
           <div class="unit-wrap">
-            <input type="text" id="bk07Note" value="" inputmode="decimal" placeholder="اختياري: رقم أو سبب التوقف" enterkeyhint="next" />
+            <input type="text" id="bk07Val" value="" placeholder="اختياري: رقم أو سبب التوقف" enterkeyhint="next" />
             <span class="unit-tag" id="bk07Unit">t/h</span>
           </div>
-        </div>
-        <div class="field">
-          <label>Silo Ciment N°11</label>
-          <div class="unit-wrap">
-            <input type="text" id="cim11" value="19" inputmode="numeric" placeholder="19" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
+          <div class="unit-wrap" style="margin-top:6px;">
+            <span class="prefix-tag">vers silo n°</span>
+            <input type="text" id="bk07Silo" value="" inputmode="numeric" placeholder="رقم السيلو" enterkeyhint="next" />
           </div>
         </div>
-        <div class="field">
-          <label>Silo Ciment N°12</label>
-          <div class="unit-wrap">
-            <input type="text" id="cim12" value="20" inputmode="numeric" placeholder="20" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
-        </div>
-        <div class="field">
-          <label>Silo Ciment N°13</label>
-          <div class="unit-wrap">
-            <input type="text" id="cim13" value="46" inputmode="numeric" placeholder="46" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
-        </div>
-        <div class="field">
-          <label>Silo Ciment N°14</label>
-          <div class="unit-wrap">
-            <input type="text" id="cim14" value="38" inputmode="numeric" placeholder="38" enterkeyhint="next" />
-            <span class="unit-tag">%</span>
-          </div>
-        </div>
+
+        <div class="field"><label>Silo Ciment N°11</label><div class="unit-wrap"><input type="text" id="s11" value="19" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
+        <div class="field"><label>Silo Ciment N°12</label><div class="unit-wrap"><input type="text" id="s12" value="20" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
+        <div class="field"><label>Silo Ciment N°13</label><div class="unit-wrap"><input type="text" id="s13" value="46" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
+        <div class="field"><label>Silo Ciment N°14</label><div class="unit-wrap"><input type="text" id="s14" value="38" inputmode="decimal" enterkeyhint="next" /><span class="unit-tag">%</span></div></div>
       </div>
 
       <div class="section">
@@ -458,7 +412,7 @@
     <div class="preview-box">
       <div class="preview-label">
         <span>معاينة رسالة واتساب</span>
-        <span id="teamBadge">Équipe C</span>
+        <span id="teamBadge">Équipe D</span>
       </div>
       <pre id="preview"></pre>
     </div>
@@ -476,51 +430,37 @@
   <script>
     function getTodayDate() {
       const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      return `${dd}/${mm}/${yyyy}`;
+      return `${String(now.getDate()).padStart(2,'0')}/${String(now.getMonth()+1).padStart(2,'0')}/${now.getFullYear()}`;
     }
-
     function getCurrentHour() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      return `${hh}H00`;
+      return `${String(new Date().getHours()).padStart(2,'0')}H00`;
     }
 
     const inputFields = [
       'heure','date','carriereNote',
-      'cru1Note','cru2Note','homo',
-      'fourDebit','fourSiloNum','clk1','clk2','clk3','extClk',
-      'bk05Note','bk06Note','bk07Note','cim11','cim12','cim13','cim14',
-      'expNote'
+      'cru1Val','cru2Val','homoVal',
+      'fourVal','fourSilo','kk01','kk02','kk03','extClinker',
+      'bk05Val','bk05Silo','bk06Val','bk06Silo','bk07Val','bk07Silo',
+      's11','s12','s13','s14','expNote'
     ];
     const toggleFields = {
       carriereStatus: 'on',
       cru1Status: 'off',
       cru2Status: 'on',
-      bk05Status: 'off',
+      bk05Status: 'on',
       bk06Status: 'off',
       bk07Status: 'off',
       expStatus: 'on'
     };
 
-    let eq = 'C';
+    let eq = 'D';
     const statusState = { ...toggleFields };
     const defaultInputs = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value]));
-    defaultInputs.date = getTodayDate();
-    defaultInputs.heure = getCurrentHour();
     const memoryStore = {};
 
-    function safeGet(key) {
-      try { return localStorage.getItem(key); } catch (e) { return memoryStore[key] || null; }
-    }
-    function safeSet(key, val) {
-      try { localStorage.setItem(key, val); } catch (e) { memoryStore[key] = val; }
-    }
-    function safeRemove(key) {
-      try { localStorage.removeItem(key); } catch (e) { delete memoryStore[key]; }
-    }
+    function safeGet(k) { try { return localStorage.getItem(k); } catch (e) { return memoryStore[k] || null; } }
+    function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { memoryStore[k] = v; } }
+    function safeRemove(k) { try { localStorage.removeItem(k); } catch (e) { delete memoryStore[k]; } }
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -531,46 +471,78 @@
     function updateToggleUI() {
       document.querySelectorAll('.toggle-row').forEach(row => {
         const key = row.dataset.toggle;
-        const val = statusState[key];
-        row.querySelectorAll('.toggle-btn').forEach(btn => {
-          btn.classList.toggle('active', btn.dataset.val === val);
-        });
+        row.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.val === statusState[key]));
       });
-      const cru2Unit = document.getElementById('cru2Unit');
-      if (cru2Unit) cru2Unit.style.display = statusState.cru2Status === 'on' ? 'inline' : 'none';
-      ['bk05', 'bk06', 'bk07'].forEach(b => {
-        const u = document.getElementById(b + 'Unit');
-        if (u) u.style.display = statusState[b + 'Status'] === 'on' ? 'inline' : 'none';
+      ['cru1','cru2','bk05','bk06','bk07'].forEach(id => {
+        const u = document.getElementById(id + 'Unit');
+        if (u) u.style.display = statusState[id + 'Status'] === 'on' ? 'inline' : 'none';
       });
     }
 
-    function fmtPct(raw) {
-      const clean = (raw || '').replace(/%/g, '').trim();
-      if (!clean) return '0 %';
-      return `${clean} %`;
+    function fmtLine(status, val, unit = 't/h') {
+      const clean = (val || '').trim();
+      if (status === 'on') return clean ? `${clean.replace(/t\/h/gi,'').trim()} ${unit}` : '🟢 En service';
+      return clean ? `🔴 À l'arrêt (${clean})` : "🔴 À l'arrêt";
     }
 
-    function fmtTh(raw) {
-      const clean = (raw || '').replace(/t\/h/gi, '').trim();
-      if (!clean) return '0 t/h';
-      return `${clean} t/h`;
-    }
-
-    function fmtStatus(status, note, isThWhenOn = false) {
-      const clean = (note || '').trim();
+    function fmtBk(code, statusKey, valKey, siloKey) {
+      const status = statusState[statusKey];
+      const val = document.getElementById(valKey).value.trim();
+      const silo = document.getElementById(siloKey).value.trim();
+      const siloSuffix = silo ? ` vers silo n°${silo}` : ' vers silo n°';
       if (status === 'on') {
-        if (!clean) return '🟢 En service';
-        return isThWhenOn ? fmtTh(clean) : `🟢 En service ${clean}`;
-      } else {
-        if (!clean) return "🔴 À l'arrêt";
-        return `🔴 À l'arrêt (${clean})`;
+        const main = val ? `${val.replace(/t\/h/gi,'').trim()} t/h` : '🟢 En service';
+        return `- Broyeur ${code} : ${main}${siloSuffix}`;
       }
+      const stopPart = val ? `🔴 À l'arrêt (${val})` : "🔴 À l'arrêt";
+      return `- Broyeur ${code} : ${stopPart}${siloSuffix}`;
     }
 
-    function normalizeSiloNum(raw) {
-      const digits = (raw || '').replace(/[^0-9]/g, '');
-      if (!digits) return '00';
-      return digits.length === 1 ? '0' + digits : digits;
+    function buildMsg() {
+      const v = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value.trim()]));
+      const carLine = statusState.carriereStatus === 'on'
+        ? `🟢 En service${v.carriereNote ? ' ' + v.carriereNote : ''}`
+        : `🔴 À l'arrêt${v.carriereNote ? ' (' + v.carriereNote + ')' : ''}`;
+      const expLine = statusState.expStatus === 'on'
+        ? `🟢 En service${v.expNote ? ' (' + v.expNote + ')' : ''}`
+        : `🔴 À l'arrêt${v.expNote ? ' (' + v.expNote + ')' : ''}`;
+      const headerDot = statusState.expStatus === 'on' || statusState.bk05Status === 'on' ? '🟢' : '🔴';
+
+      return [
+        `${headerDot} *SITUATION À ${v.heure}*`,
+        `📅 *Date : ${v.date}*`,
+        `👥 *Équipe : ${eq}*`,
+        ``,
+        `⛏️ *CARRIÈRE*`,
+        `- ${carLine}`,
+        ``,
+        `🏭 *CRU*`,
+        `- Cru 1 : ${fmtLine(statusState.cru1Status, v.cru1Val, 't/h')}`,
+        `- Cru 2 : ${fmtLine(statusState.cru2Status, v.cru2Val, 't/h')}`,
+        `- Niveau Silo Homo : ${v.homoVal} %`,
+        ``,
+        `🔥 *FOUR*`,
+        `- Débit : ${v.fourVal} t/h`,
+        `- Four vers Silo N°${v.fourSilo}`,
+        `- *Niveaux Silos Clinker :*`,
+        `    - Silo N°01 : ${v.kk01} %`,
+        `    - Silo N°02 : ${v.kk02} %`,
+        `    - Silo N°03 : ${v.kk03} %`,
+        `- ${v.extClinker}`,
+        ``,
+        `⚙️ *CIMENT*`,
+        fmtBk('BK05', 'bk05Status', 'bk05Val', 'bk05Silo'),
+        fmtBk('BK06', 'bk06Status', 'bk06Val', 'bk06Silo'),
+        fmtBk('BK07', 'bk07Status', 'bk07Val', 'bk07Silo'),
+        `- *Niveaux Silos Ciments :*`,
+        `    - Silo N°11 : ${v.s11} %`,
+        `    - Silo N°12 : ${v.s12} %`,
+        `    - Silo N°13 : ${v.s13} %`,
+        `    - Silo N°14 : ${v.s14} %`,
+        ``,
+        `🚛 *EXPÉDITION*`,
+        `- ${expLine}`
+      ].join('\n');
     }
 
     function loadTeam(team, forceDefaults = false) {
@@ -579,18 +551,12 @@
       document.querySelectorAll('#teams button').forEach(b => b.classList.toggle('active', b.dataset.eq === team));
       let saved = null;
       if (!forceDefaults) {
-        try { saved = JSON.parse(safeGet('sit_v6_eq_' + team) || 'null'); } catch (e) { saved = null; }
+        try { saved = JSON.parse(safeGet('sit_ecde_full_eq_' + team) || 'null'); } catch (e) { saved = null; }
       }
-      const today = getTodayDate();
-      const curHour = getCurrentHour();
       inputFields.forEach(k => {
-        if (k === 'date') {
-          document.getElementById(k).value = today;
-        } else if (k === 'heure') {
-          document.getElementById(k).value = curHour;
-        } else {
-          document.getElementById(k).value = (saved && saved.inputs && saved.inputs[k] !== undefined) ? saved.inputs[k] : defaultInputs[k];
-        }
+        if (k === 'date') document.getElementById(k).value = getTodayDate();
+        else if (k === 'heure') document.getElementById(k).value = getCurrentHour();
+        else document.getElementById(k).value = (saved && saved.inputs && saved.inputs[k] !== undefined) ? saved.inputs[k] : defaultInputs[k];
       });
       Object.keys(toggleFields).forEach(k => {
         statusState[k] = (saved && saved.status && saved.status[k]) ? saved.status[k] : toggleFields[k];
@@ -599,138 +565,59 @@
       render();
     }
 
-    function buildMsg() {
-      const v = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value.trim()]));
-      const cru2Line = fmtStatus(statusState.cru2Status, v.cru2Note, true);
-      const expLine = (statusState.expStatus === 'on' && !v.expNote) ? '🟢 En service' : fmtStatus(statusState.expStatus, v.expNote, false);
-      const siloDest = `Four vers Silo N°${normalizeSiloNum(v.fourSiloNum)}`;
-
-      return [
-        `🟢 *SITUATION À ${v.heure}*`,
-        `📅 *Date : ${v.date}*`,
-        `👥 *Équipe : ${eq}*`,
-        ``,
-        `⛏️ *CARRIÈRE*`,
-        `- ${fmtStatus(statusState.carriereStatus, v.carriereNote, false)}`,
-        ``,
-        `🏭 *CRU*`,
-        `- Cru 1 : ${fmtStatus(statusState.cru1Status, v.cru1Note, false)}`,
-        `- Cru 2 : ${cru2Line}`,
-        `- Niveau Silo Homo : ${fmtPct(v.homo)}`,
-        ``,
-        `🔥 *FOUR*`,
-        `- Débit : ${fmtTh(v.fourDebit)}`,
-        `- ${siloDest}`,
-        `- *Niveaux Silos Clinker :*`,
-        `    - Silo N°01 : ${fmtPct(v.clk1)}`,
-        `    - Silo N°02 : ${fmtPct(v.clk2)}`,
-        `    - Silo N°03 : ${fmtPct(v.clk3)}`,
-        `- ${v.extClk}`,
-        ``,
-        `⚙️ *CIMENT*`,
-        `- Broyeur BK05 : ${fmtStatus(statusState.bk05Status, v.bk05Note, true)}`,
-        `- Broyeur BK06 : ${fmtStatus(statusState.bk06Status, v.bk06Note, true)}`,
-        `- Broyeur BK07 : ${fmtStatus(statusState.bk07Status, v.bk07Note, true)}`,
-        `- *Niveaux Silos Ciments :*`,
-        `    - Silo N°11 : ${fmtPct(v.cim11)}`,
-        `    - Silo N°12 : ${fmtPct(v.cim12)}`,
-        `    - Silo N°13 : ${fmtPct(v.cim13)}`,
-        `    - Silo N°14 : ${fmtPct(v.cim14)}`,
-        ``,
-        `🚛 *EXPÉDITION*`,
-        `- ${expLine}`
-      ].join('\n');
-    }
-
     function render() {
-      const payload = {
+      safeSet('sit_ecde_full_eq_' + eq, JSON.stringify({
         inputs: Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value])),
         status: { ...statusState }
-      };
-      safeSet('sit_v6_eq_' + eq, JSON.stringify(payload));
+      }));
       document.getElementById('preview').textContent = buildMsg();
     }
 
     document.querySelectorAll('.toggle-row').forEach(row => {
       const key = row.dataset.toggle;
       row.querySelectorAll('.toggle-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          statusState[key] = btn.dataset.val;
-          updateToggleUI();
-          render();
-        });
+        btn.addEventListener('click', () => { statusState[key] = btn.dataset.val; updateToggleUI(); render(); });
       });
     });
 
     inputFields.forEach((k, i) => {
       const el = document.getElementById(k);
       el.addEventListener('input', render);
-      el.addEventListener('focus', () => {
-        setTimeout(() => { try { el.select(); } catch (e) {} }, 20);
-      });
       el.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
           e.preventDefault();
           const next = document.getElementById(inputFields[i + 1]);
-          if (next) {
-            next.focus();
-            next.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          } else {
-            el.blur();
-            document.getElementById('waBtn').focus();
-          }
+          if (next) { next.focus(); next.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+          else { el.blur(); document.getElementById('waBtn').focus(); }
         }
       });
     });
 
-    document.querySelectorAll('#teams button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        loadTeam(btn.dataset.eq);
-        document.getElementById('date').value = getTodayDate();
-        document.getElementById('heure').value = getCurrentHour();
-        render();
-      });
-    });
-
-    document.getElementById('nowHourBtn').addEventListener('click', () => {
-      document.getElementById('heure').value = getCurrentHour();
-      render();
-      showToast('تم وضع الساعة الحالية');
-    });
-
-    document.getElementById('todayBtn').addEventListener('click', () => {
-      document.getElementById('date').value = getTodayDate();
-      render();
-      showToast('تم وضع تاريخ اليوم');
-    });
-
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      safeRemove('sit_v6_eq_' + eq);
-      loadTeam(eq, true);
-      showToast('تم التصفير مع التاريخ والساعة الحالية');
-    });
+    document.querySelectorAll('#teams button').forEach(btn => btn.addEventListener('click', () => loadTeam(btn.dataset.eq)));
+    document.getElementById('nowHourBtn').addEventListener('click', () => { document.getElementById('heure').value = getCurrentHour(); render(); showToast('تم وضع الساعة الحالية'); });
+    document.getElementById('todayBtn').addEventListener('click', () => { document.getElementById('date').value = getTodayDate(); render(); showToast('تم وضع تاريخ اليوم'); });
+    document.getElementById('resetBtn').addEventListener('click', () => { safeRemove('sit_ecde_full_eq_' + eq); loadTeam(eq, true); showToast('تم التصفير'); });
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
       const txt = buildMsg();
-      try {
-        await navigator.clipboard.writeText(txt);
-        showToast('تم النسخ بنجاح');
-      } catch (e) {
-        const ta = document.createElement('textarea');
-        ta.value = txt;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast('تم النسخ بنجاح');
+      try { await navigator.clipboard.writeText(txt); } catch (e) {
+        const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
       }
+      showToast('تم النسخ بنجاح');
     });
 
-    document.getElementById('waBtn').addEventListener('click', () => {
-      window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank');
-    });
+    document.getElementById('waBtn').addEventListener('click', () => window.open('https://wa.me/?text=' + encodeURIComponent(buildMsg()), '_blank'));
 
-    loadTeam('C');
+    loadTeam('D');
   </script>
 </body>
 </html>
+  
+ 
+ 
+ 
+ 
+
+    
+   
+
