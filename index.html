@@ -480,23 +480,23 @@
     }
 
     function fmtLine(status, val, unit = 't/h') {
-      const clean = (val || '').trim();
-      if (status === 'on') return clean ? `${clean.replace(/t\/h/gi,'').trim()} ${unit}` : '🟢 En service';
-      return clean ? `🔴 À l'arrêt (${clean})` : "🔴 À l'arrêt";
-    }
+  const clean = (val || '').trim();
+  if (status === 'on') return clean ? `🟢 ${clean.replace(/t\/h/gi,'').trim()} ${unit}` : '🟢 En service';
+  return clean ? `🔴 À l'arrêt (${clean})` : "🔴 À l'arrêt";
+}
 
-    function fmtBk(code, statusKey, valKey, siloKey) {
-      const status = statusState[statusKey];
-      const val = document.getElementById(valKey).value.trim();
-      const silo = document.getElementById(siloKey).value.trim();
-      const siloSuffix = silo ? ` vers silo n°${silo}` : ' vers silo n°';
-      if (status === 'on') {
-        const main = val ? `${val.replace(/t\/h/gi,'').trim()} t/h` : '🟢 En service';
-        return `- Broyeur ${code} : ${main}${siloSuffix}`;
-      }
-      const stopPart = val ? `🔴 À l'arrêt (${val})` : "🔴 À l'arrêt";
-      return `- Broyeur ${code} : ${stopPart}${siloSuffix}`;
-    }
+function fmtBk(code, statusKey, valKey, siloKey) {
+  const status = statusState[statusKey];
+  const val = document.getElementById(valKey).value.trim();
+  const silo = document.getElementById(siloKey).value.trim();
+  const siloSuffix = silo ? ` vers silo n°${silo}` : ' vers silo n°';
+  if (status === 'on') {
+    const main = val ? `🟢 ${val.replace(/t\/h/gi,'').trim()} t/h` : '🟢 En service';
+    return `- Broyeur ${code} : ${main}${siloSuffix}`;
+  }
+  const stopPart = val ? `🔴 À l'arrêt (${val})` : "🔴 À l'arrêt";
+  return `- Broyeur ${code} : ${stopPart}${siloSuffix}`;
+}
 
     function buildMsg() {
       const v = Object.fromEntries(inputFields.map(k => [k, document.getElementById(k).value.trim()]));
