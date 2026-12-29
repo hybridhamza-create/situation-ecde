@@ -492,8 +492,7 @@ function fmtBk(code, statusKey, valKey, siloKey) {
 
   if (status === 'on') {
     const main = val ? `🟢 ${val.replace(/t\/h/gi, '').trim()} t/h` : '🟢 En service';
-    const siloSuffix = silo ? ` vers silo n°${silo}` : ' vers silo n°';
-    return `- Broyeur ${code} : ${main}${siloSuffix}`;
+    return silo ? `- Broyeur ${code} : ${main} vers silo n°${silo}` : `- Broyeur ${code} : ${main}`;
   }
 
   const stopPart = val ? `🔴 À l'arrêt (${val})` : "🔴 À l'arrêt";
